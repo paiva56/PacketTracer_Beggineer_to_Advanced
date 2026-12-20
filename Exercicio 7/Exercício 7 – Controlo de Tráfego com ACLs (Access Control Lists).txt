@@ -1,0 +1,13 @@
+Exercício 7 – Controlo de Tráfego com ACLs (Access Control Lists)
+
+Topologia: Baseada no Exercício 6 (2 Routers Router0 e Router1 com OSPF ativo, Switch0 e Switch1), com PC0 (192.168.10.10/24) e PC2 (192.168.10.20/24) na rede esquerda e PC1 (192.168.30.10/24) na rede direita.
+
+O que foi feito:
+
+Criada uma ACL standard nomeada BLOQUEIA_PC0 no Router1 com deny host 192.168.10.10 e permit any.
+
+Aplicada a ACL na interface Gi0/0 do Router1 com ip access-group BLOQUEIA_PC0 out para filtrar o tráfego de saída para a LAN local.
+
+Validada a regra e os respetivos contadores de correspondência com show access-lists.
+
+Testes e validação: Confirmou-se que o ping do PC0 para o PC1 passa a falhar enquanto o PC2 mantém conectividade com o PC1.

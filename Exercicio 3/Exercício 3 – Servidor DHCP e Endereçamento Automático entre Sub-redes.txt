@@ -1,0 +1,11 @@
+Exercício 3 – Servidor DHCP e Endereçamento Automático entre Sub-redes
+
+Topologia: 1 Router (1941) ligado a duas redes locais distintas (192.168.10.0/24 e 192.168.20.0/24), com 1 Servidor DHCP (Server0) na rede .10.0 e dois clientes (PC0 e PC1).
+
+Endereçamento e Configuração DHCP:
+
+Server0: IP estático 192.168.10.2/24, Default Gateway 192.168.10.1, serviço DHCP ativo com dois pools configurados (gamas 192.168.10.50 e 192.168.20.50).
+
+Router0: Interfaces configuradas com os respetivos gateways (192.168.10.1 e 192.168.20.1) e comando ip helper-address 192.168.10.2 na interface da rede .20.0 para reencaminhar pedidos DHCP (DHCP Relay).
+
+Testes e validação: Ativação do modo DHCP no PC0 e PC1, atribuição automática de IP, máscara e gateway, e verificação de conectividade entre sub-redes via ping.

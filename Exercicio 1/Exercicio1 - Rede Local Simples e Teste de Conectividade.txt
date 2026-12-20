@@ -1,0 +1,7 @@
+Exercício 1 – Rede Local Simples e Teste de Conectividade
+
+Topologia: 2 PCs (PC0, PC1) ligados a 1 Switch (2960) via cabo Copper Straight-Through.
+
+Endereçamento IPv4: PC0 (192.168.10.10/24) e PC1 (192.168.10.20/24).
+
+Testes e observação: Teste de conectividade com ping 192.168.10.20 no Command Prompt e análise dos pacotes ARP e ICMP no modo Simulation.

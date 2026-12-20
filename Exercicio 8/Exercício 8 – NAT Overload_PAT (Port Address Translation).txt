@@ -1,0 +1,13 @@
+Exercício 8 – NAT Overload / PAT (Port Address Translation)
+
+Topologia: LAN interna (192.168.10.0/24 com PC0, PC1 e Switch0), Router0 de borda (Gi0/0 em 192.168.10.1/24, Gi0/1 em 10.0.0.1/30), enlace WAN (10.0.0.0/30), Router1 (Gi0/0 em 10.0.0.2/30, Gi0/1 em 203.0.113.1/24) e Server1 (203.0.113.10/24).
+
+O que foi feito:
+
+Configuradas as interfaces ip nat inside (Gi0/0) e ip nat outside (Gi0/1) no Router0, juntamente com a rota por omissão ip route 0.0.0.0 0.0.0.0 10.0.0.2.
+
+Criada a ACL standard LAN_NAT para permitir 192.168.10.0/24 e ativado o PAT com ip nat inside source list LAN_NAT interface gigabitEthernet 0/1 overload.
+
+Configurada rota de retorno no Router1 (192.168.10.0/24 via 10.0.0.1) para simular o tráfego bidirecional com o Server1.
+
+Testes e validação: Testes de ping a partir de PC0 e PC1 para 203.0.113.10 e confirmação das traduções ativas com show ip nat translations (ambos os IPs privados traduzidos para 10.0.0.1 com portas/identificadores ICMP distintos).

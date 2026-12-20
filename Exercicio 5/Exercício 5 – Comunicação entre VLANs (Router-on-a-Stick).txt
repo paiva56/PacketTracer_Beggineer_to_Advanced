@@ -1,0 +1,13 @@
+Exercício 5 – Comunicação entre VLANs (Router-on-a-Stick)
+
+Topologia: 1 Switch (2960) com 4 PCs divididos nas VLANs 10 (VENDAS) e 20 (IT), ligado por um único cabo (Gi0/1 → Gi0/0) a 1 Router (1941).
+
+O que foi feito:
+
+Configurada a porta Gi0/1 do switch em modo trunk (switchport mode trunk) para transportar múltiplas VLANs com tagging 802.1Q.
+
+Ativada a interface física Gi0/0 do router (no shutdown) e criadas as sub-interfaces Gi0/0.10 (encapsulation dot1Q 10, IP 192.168.10.1/24) e Gi0/0.20 (encapsulation dot1Q 20, IP 192.168.20.1/24).
+
+Definidos os default gateways nos PCs (192.168.10.1 para a VLAN 10 e 192.168.20.1 para a VLAN 20).
+
+Testes e validação: Teste de ping entre PC0 (192.168.10.10) e PC2 (192.168.20.10) com sucesso, confirmando o encaminhamento inter-VLAN através de um único enlace físico.

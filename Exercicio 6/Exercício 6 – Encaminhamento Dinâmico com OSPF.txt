@@ -1,0 +1,13 @@
+Exercício 6 – Encaminhamento Dinâmico com OSPF
+
+Topologia: 2 Routers (Router0 e Router1, 1941) ligados entre si via Gi0/1 (10.0.12.0/30), cada um ligado a 1 Switch (2960) e 1 PC (PC0 em 192.168.10.10/24 e PC1 em 192.168.30.10/24).
+
+O que foi feito:
+
+Configurados os IPs e gateways nas interfaces Gi0/0 (192.168.10.1 e 192.168.30.1) e no enlace inter-routers Gi0/1 (10.0.12.1 e 10.0.12.2).
+
+Ativado o protocolo router ospf 1 em ambos os routers com router-id distintos (1.1.1.1 e 2.2.2.2) e anunciadas as redes locais e de interligação na area 0 usando wildcard masks.
+
+Verificada a aprendizagem dinâmica de rotas com show ip route (entradas marcadas com O) a partir do modo privilegiado (# ou do show ip route).
+
+Testes e validação: Teste de ping do PC0 (192.168.10.10) para o PC1 (192.168.30.10) sem perdas, confirmando encaminhamento entre escritórios sem rotas estáticas manuais.

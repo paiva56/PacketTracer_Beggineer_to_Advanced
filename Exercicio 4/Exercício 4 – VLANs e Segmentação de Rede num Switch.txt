@@ -1,0 +1,11 @@
+Exercício 4 – VLANs e Segmentação de Rede num Switch
+
+Topologia: 1 Switch (2960) e 4 PCs (PC0, PC1, PC2, PC3) ligados às portas FastEthernet0/1 a FastEthernet0/4.
+
+Endereçamento e Segmentação Lógica:
+
+VLAN 10 (VENDAS – rede 192.168.10.0/24): PC0 (Fa0/1, 192.168.10.10/24) e PC1 (Fa0/2, 192.168.10.20/24).
+
+VLAN 20 (IT – rede 192.168.20.0/24): PC2 (Fa0/3, 192.168.20.10/24) e PC3 (Fa0/4, 192.168.20.20/24).
+
+Configuração e testes: Criação das VLANs 10 e 20 na CLI do switch, atribuição das portas em modo access (switchport mode access / switchport access vlan), validação com show vlan brief e testes de ping. Confirmou-se que a comunicação funciona dentro da mesma VLAN e falha entre VLANs diferentes (isolamento de tráfego).

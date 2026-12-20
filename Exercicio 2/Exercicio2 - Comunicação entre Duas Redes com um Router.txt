@@ -1,0 +1,11 @@
+Exercício 2 – Comunicação entre Duas Redes com um Router
+
+Topologia: 1 Router ligado a duas redes locais distintas (192.168.10.0/24 e 192.168.20.0/24), cada uma com switch e PC (PC0 e PC1).
+
+Endereçamento IPv4 e Gateways:
+
+Rede .10.0/24: Router interface 192.168.10.1/24 (default gateway); PC0 em 192.168.10.10/24.
+
+Rede .20.0/24: Router interface 192.168.20.1/24 (default gateway); PC1 em 192.168.20.10/24.
+
+Configuração e testes: Ativação das interfaces no router com ip address e no shutdown, configuração do default gateway nos PCs e teste de conectividade entre redes com ping 192.168.20.10 a partir do PC0.
