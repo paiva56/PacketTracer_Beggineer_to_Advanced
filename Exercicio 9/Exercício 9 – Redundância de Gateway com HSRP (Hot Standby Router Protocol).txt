@@ -1,0 +1,11 @@
+Exercício 9 – Redundância de Gateway com HSRP (Hot Standby Router Protocol)
+
+Topologia: LAN interna (192.168.10.0/24 com PC0 e Switch0), dois routers em redundância (Router0 em 192.168.10.1/24 e Router1 em 192.168.10.2/24 via Gi0/0) e Server0 (10.0.0.10/24, gateway 10.0.0.1) ligado ao Router1.
+
+O que foi feito:
+Configurado o HSRP v2 (grupo 1, IP virtual 192.168.10.254 definido como default gateway no PC0), com priority 110 e preempt no Router0 (papel Active) e preempt no Router1 (papel Standby).
+Adicionada rota estática no Router0 para 10.0.0.0/24 via 192.168.10.2 após diagnóstico inicial de Destination host unreachable (192.168.10.1) no teste de conectividade.
+Validados os estados com show standby brief e simulada a falha da interface Gi0/0 do Router0 (shutdown) com ping -t 10.0.0.10 (Ctrl+C para parar o teste contínuo).
+
+
+Testes e validação: Confirmou-se que o Router1 assumiu o papel Active e que a conectividade para 10.0.0.10 retomou após o failover.
